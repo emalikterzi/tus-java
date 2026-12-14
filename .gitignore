@@ -1,6 +1,10 @@
 .DS_Store
 **/.DS_Store
 
+.claude
+docs
+
+
 # Compiled class file
 *.class
 
@@ -30,3 +34,15 @@ hs_err_pid*
 .idea
 **/.idea
 **/*.iml
+
+# tus-e2e (package-lock.json stays tracked: it pins tus-js-client's dependencies for `npm ci`)
+tus-e2e/node_modules/
+tus-e2e/work/
+tus-e2e/.npm/
+tus-e2e/npm-debug.log*
+tus-e2e/.eslintcache
+
+# uploads written when running the examples locally
+/uploads/
+tus-example-netty/uploads/
+tus-example-spring/uploads/

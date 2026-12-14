@@ -1,0 +1,12 @@
+{
+  "name": "tus-e2e",
+  "private": true,
+  "description": "End-to-end tests with the official tus-js-client against the example servers",
+  "type": "module",
+  "scripts": {
+    "test": "node e2e.mjs"
+  },
+  "dependencies": {
+    "tus-js-client": "4.3.1"
+  }
+}

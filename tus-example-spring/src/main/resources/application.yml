@@ -1,0 +1,21 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+tus:
+  path: /files
+  max-size: 1GB
+  expiration:
+    after: 24h
+
+# read by UploadsConfigurer, which creates the store
+uploads:
+  store: file            # or s3
+  directory: ./uploads
+  s3:
+    bucket: uploads
+    # endpoint: http://localhost:9090   # S3-compatible service; omit for AWS
+    # region: us-east-1
+    # prefix: tus/
+    # max-upload-size: 10737418240      # sizes the parts of deferred-length uploads

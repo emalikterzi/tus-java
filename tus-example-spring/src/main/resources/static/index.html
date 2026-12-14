@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tus upload demo</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+    h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+    p.lead { margin-top: 0; color: #59636e; }
+    fieldset { border: 1px solid #d1d9e0; border-radius: 6px; padding: .75rem 1rem; margin: 1rem 0; }
+    label { display: flex; justify-content: space-between; gap: 1rem; margin: .4rem 0; }
+    label input[type=text], label input[type=number] { width: 16rem; }
+    .row { display: flex; gap: .5rem; align-items: center; margin: 1rem 0; }
+    button { padding: .4rem 1rem; border-radius: 6px; border: 1px solid #1f6feb; background: #1f6feb; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .progress { height: 10px; background: #eaeef2; border-radius: 5px; overflow: hidden; }
+    .bar { height: 100%; width: 0; background: #2da44e; transition: width .15s; }
+    #status { color: #59636e; font-variant-numeric: tabular-nums; }
+    #uploads li { margin: .3rem 0; word-break: break-all; }
+    code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>tus upload demo</h1>
+  <p class="lead">Resumable uploads with <a href="https://github.com/tus/tus-js-client">tus-js-client</a>.
+    Pause, reload the page, pick the same file again, and the upload continues where it stopped.</p>
+
+  <fieldset>
+    <legend>Options</legend>
+    <label>Upload endpoint <input type="text" id="endpoint" value="/files"></label>
+    <label>Chunk size in bytes (empty: one request) <input type="number" id="chunk-size" min="1" placeholder="e.g. 1048576"></label>
+    <label>Parallel upload requests <input type="number" id="parallel" min="1" value="1"></label>
+    <label>Send data with the creation request <input type="checkbox" id="with-creation"></label>
+  </fieldset>
+
+  <div class="row">
+    <input type="file" id="file">
+    <button id="toggle" disabled>start upload</button>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="status">Choose a file.</p>
+
+  <h2>Finished uploads</h2>
+  <ul id="uploads"></ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"
+          integrity="sha384-UlHjK3F7TCQCEUpnoa1ohMbP2oaWB3Aypv4gMo511vaZ86uUZ0Zv7UzZ0J1zRUT1"
+          crossorigin="anonymous"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

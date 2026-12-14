@@ -1,0 +1,11 @@
+# --spring.profiles.active=advanced: AdvancedTusConfiguration instead of UploadsConfigurer
+tus:
+  path: /files
+  progress-interval: 1s        # how often QuotaListener checks running uploads
+  shutdown-timeout: 10s
+  body:
+    idle-timeout: 30s
+
+uploads:
+  directory: ./uploads
+  url-secret: change-me-to-a-stable-secret   # signs upload URLs; same on every instance
