@@ -10,11 +10,11 @@ into **Netty** (one handler in your pipeline) or **Spring Boot** (one annotation
 - Every decision point is replaceable: URL layout, ids, authorization, hooks, limits, expiry, checksums, storage
 - One contract test suite (`tus-tck`) that every store and every adapter must pass
 
-> Status: `2.0.0-SNAPSHOT`, not released yet.
+> Status: `1.1.0`, not released yet.
 
 ## Modules
 
-| Module | Published | What it is |
+| Module | To be published | What it is |
 |---|---|---|
 | `tus-netty-adapter` | yes | `TusNettyHandler`: put it into an existing Netty pipeline, it serves tus on its path |
 | `tus-spring-boot-starter` | yes | `@EnableTusServer` for Spring MVC: controller, `TusServerConfigurer`, `tus.*` properties |
@@ -31,20 +31,8 @@ into **Netty** (one handler in your pipeline) or **Spring Boot** (one annotation
 
 ## Spring Boot
 
-Add the starter and the store you want (`tus-store-file` or `tus-store-s3`):
-
-```xml
-<dependency>
-    <groupId>com.emtdev.tus</groupId>
-    <artifactId>tus-spring-boot-starter</artifactId>
-    <version>2.0.0-SNAPSHOT</version>
-</dependency>
-<dependency>
-    <groupId>com.emtdev.tus</groupId>
-    <artifactId>tus-store-file</artifactId>
-    <version>2.0.0-SNAPSHOT</version>
-</dependency>
-```
+The application needs `tus-spring-boot-starter` and one store module (`tus-store-file`, `tus-store-s3`,
+`tus-store-gcs` or `tus-store-azure`) on its classpath.
 
 Enable it, and say where uploads go. The store is mandatory and created in code by your
 `TusServerConfigurer`, with the store's own settings; the starter has no storage defaults:

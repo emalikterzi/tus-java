@@ -78,12 +78,12 @@ for combination in "${COMBINATIONS[@]}"; do
         --max-size=$MAX_SIZE "${S3_ARGS_NETTY[@]}" --s3-prefix=netty/ >"$WORK/$combination.log" 2>&1 &
       verify="s3:http://127.0.0.1:$S3_PORT/$BUCKET/netty/" ;;
     spring-file)
-      java -jar "$ROOT/tus-example-spring/target/tus-example-spring-2.0.0-SNAPSHOT.jar" --server.port=$SPRING_PORT \
+      java -jar "$ROOT/tus-example-spring/target/tus-example-spring-1.1.0.jar" --server.port=$SPRING_PORT \
         --tus.max-size=${MAX_SIZE}B --uploads.directory="$WORK/spring-file" >"$WORK/$combination.log" 2>&1 &
       verify="file:$WORK/spring-file" ;;
     spring-s3)
       start_s3
-      java -jar "$ROOT/tus-example-spring/target/tus-example-spring-2.0.0-SNAPSHOT.jar" --server.port=$SPRING_PORT \
+      java -jar "$ROOT/tus-example-spring/target/tus-example-spring-1.1.0.jar" --server.port=$SPRING_PORT \
         --tus.max-size=${MAX_SIZE}B "${S3_ARGS_SPRING[@]}" --uploads.s3.prefix=spring/ >"$WORK/$combination.log" 2>&1 &
       verify="s3:http://127.0.0.1:$S3_PORT/$BUCKET/spring/" ;;
     *) echo "unknown combination $combination" >&2; exit 2 ;;
